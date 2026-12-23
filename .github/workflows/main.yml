@@ -1,0 +1,25 @@
+---
+name: YAML source control with GitHub Actions
+
+on:
+    push:
+        branches:
+            - main
+
+    pull_request:
+        branches:
+            - main
+
+jobs:
+    source_control:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v4
+
+            - name: Display repository information
+              run: echo "Repository checked out successfully"
+
+            - name: Display branch
+              run: echo "Workflow is running on GitHub Actions"
